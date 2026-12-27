@@ -1,0 +1,14 @@
+node_modules/
+out/
+build/
+dist/
+test-results/
+engine/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+desktop/src/renderer/public/mediapipe/
+engine/gestura/resources/*.onnx

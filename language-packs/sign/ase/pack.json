@@ -1,0 +1,86 @@
+{
+  "$schema": "../../../schemas/sign-language-pack.schema.json",
+  "schema_version": 1,
+  "kind": "sign",
+  "id": "ase",
+  "iso_639_3": "ase",
+  "name": "American Sign Language",
+  "abbreviation": "ASL",
+  "endonym": "American Sign Language",
+  "region": "United States and English-speaking Canada",
+  "pack_version": "0.1.0",
+  "written_languages": [
+    "en"
+  ],
+  "variants": [
+    {
+      "id": "ase-US-BASL",
+      "name": "Black American Sign Language",
+      "notes": "A distinct variety with its own history and features."
+    }
+  ],
+  "linguistic_notes": "Unrelated to British Sign Language despite the shared written language. Topicalisation, classifier constructions, spatial agreement and facial grammar are central.",
+  "dictionary": null,
+  "datasets": [
+    {
+      "name": "How2Sign",
+      "url": "https://how2sign.github.io",
+      "content": "About 80 hours of instructional videos in ASL with English text.",
+      "licence": "CC BY-NC 4.0",
+      "licence_confirmed": false,
+      "commercial_use": "not_allowed",
+      "notes": null
+    },
+    {
+      "name": "ASL Citizen",
+      "url": "https://www.microsoft.com/en-us/research/project/asl-citizen/",
+      "content": "Isolated signs recorded by signers.",
+      "licence": "Microsoft Research licence terms. Contact them about commercial use.",
+      "licence_confirmed": false,
+      "commercial_use": "unknown",
+      "notes": "Isolated signs cannot show that sentence translation works."
+    },
+    {
+      "name": "YouTube-SL-25",
+      "url": "https://arxiv.org/abs/2407.11144",
+      "content": "Video ids for captioned signing in more than 25 sign languages, about 3,200 hours in total.",
+      "licence": "CC BY 4.0 for the ids only. The videos belong to their creators.",
+      "licence_confirmed": false,
+      "commercial_use": "unknown",
+      "notes": "Check whether, and how well, this language is covered."
+    }
+  ],
+  "capabilities": {
+    "sign_recognition": {
+      "status": "unavailable",
+      "provider": null,
+      "models": [],
+      "options": {},
+      "notes": "No trained ASL recognition model with suitable data rights is available. The camera shows tracking only."
+    },
+    "sign_to_text": {
+      "status": "unavailable",
+      "provider": null,
+      "models": [],
+      "options": {},
+      "notes": "Needs ASL recognition first."
+    },
+    "text_to_sign": {
+      "status": "planned",
+      "provider": "phrase-library",
+      "models": [],
+      "options": {},
+      "notes": "Finds complete phrases recorded by ASL signers. No recordings are included yet. Free translation is not available."
+    },
+    "sign_generation": {
+      "status": "planned",
+      "provider": "phrase-video",
+      "models": [],
+      "options": {},
+      "notes": "Plays approved human recordings. There is no avatar."
+    }
+  },
+  "phrase_library": "phrases/phrases.json",
+  "automatic_identification": false,
+  "evaluations": []
+}

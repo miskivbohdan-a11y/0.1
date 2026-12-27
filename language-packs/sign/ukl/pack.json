@@ -1,0 +1,77 @@
+{
+  "$schema": "../../../schemas/sign-language-pack.schema.json",
+  "schema_version": 1,
+  "kind": "sign",
+  "id": "ukl",
+  "iso_639_3": "ukl",
+  "name": "Ukrainian Sign Language",
+  "abbreviation": "USL",
+  "endonym": "Українська жестова мова (УЖМ)",
+  "region": "Ukraine",
+  "pack_version": "0.2.0",
+  "priority": 1,
+  "written_languages": [
+    "uk",
+    "de",
+    "en"
+  ],
+  "variants": [],
+  "linguistic_notes": "An independent language, not signed Ukrainian and not Russian Sign Language. Facial expression, mouthing and space carry grammar. Regional and generational variation exists; reviewers should record which variety a phrase shows.",
+  "dictionary": null,
+  "datasets": [
+    {
+      "name": "UkrSL",
+      "url": "https://aclanthology.org/2026.unlp-1.6/",
+      "content": "About two hours of continuous signing from six broadcasts, 1,456 annotated clips.",
+      "licence": "Not confirmed. Read the paper and release page.",
+      "licence_confirmed": false,
+      "commercial_use": "unknown",
+      "notes": "Useful for research. Far too small to train general translation."
+    },
+    {
+      "name": "YouTube-SL-25",
+      "url": "https://arxiv.org/abs/2407.11144",
+      "content": "Ids of captioned signing videos. Its public list, checked on 2026-12-27, has no video marked as USL.",
+      "licence": "Reported as CC BY 4.0 for the list of video ids only. The videos belong to their creators.",
+      "licence_confirmed": false,
+      "commercial_use": "unknown",
+      "notes": "It cannot help with USL. Look for USL creators directly."
+    }
+  ],
+  "capabilities": {
+    "sign_recognition": {
+      "status": "unavailable",
+      "provider": null,
+      "models": [],
+      "options": {},
+      "notes": "No USL model is included. You can train one for fixed messages under Train. Until then the camera shows tracking only."
+    },
+    "sign_to_text": {
+      "status": "unavailable",
+      "provider": null,
+      "models": [],
+      "options": {},
+      "notes": "Free translation is not available. A model you train recognises only the messages it was trained on."
+    },
+    "text_to_sign": {
+      "status": "planned",
+      "provider": "phrase-library",
+      "models": [],
+      "options": {},
+      "notes": "Finds complete phrases recorded by USL signers. No recordings are included yet. Free translation is not available."
+    },
+    "sign_generation": {
+      "status": "planned",
+      "provider": "phrase-video",
+      "models": [],
+      "options": {},
+      "notes": "Plays approved human recordings. There is no avatar."
+    }
+  },
+  "phrase_library": "phrases/phrases.json",
+  "recording_lists": [
+    "recording/hospital-reception.json"
+  ],
+  "automatic_identification": false,
+  "evaluations": []
+}

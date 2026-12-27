@@ -1,0 +1,71 @@
+{
+  "$schema": "../../../schemas/sign-language-pack.schema.json",
+  "schema_version": 1,
+  "kind": "sign",
+  "id": "fsl",
+  "iso_639_3": "fsl",
+  "name": "French Sign Language",
+  "abbreviation": "LSF",
+  "endonym": "Langue des signes française",
+  "region": "France",
+  "pack_version": "0.1.0",
+  "written_languages": [
+    "fr"
+  ],
+  "variants": [],
+  "linguistic_notes": "Rich in iconic structures and role shift that have no word-level equivalent in French. The Swiss variety (LSF-CH) differs and needs its own pack or variant.",
+  "dictionary": null,
+  "datasets": [
+    {
+      "name": "Mediapi-RGB",
+      "url": "https://www.ortolang.fr/",
+      "content": "86 hours of original LSF journalism with French subtitles.",
+      "licence": "CC BY-NC-SA 4.0",
+      "licence_confirmed": false,
+      "commercial_use": "not_allowed",
+      "notes": "Original signing by Deaf journalists."
+    },
+    {
+      "name": "Mediapi-Skel",
+      "url": "https://www.sign-lang.uni-hamburg.de/lr/compendium/corpus/mediapiskel.html",
+      "content": "Skeleton data and subtitles from the same source.",
+      "licence": "CC BY-NC 4.0",
+      "licence_confirmed": false,
+      "commercial_use": "not_allowed",
+      "notes": null
+    }
+  ],
+  "capabilities": {
+    "sign_recognition": {
+      "status": "unavailable",
+      "provider": null,
+      "models": [],
+      "options": {},
+      "notes": "No trained LSF recognition model with suitable data rights is available. The camera shows tracking only."
+    },
+    "sign_to_text": {
+      "status": "unavailable",
+      "provider": null,
+      "models": [],
+      "options": {},
+      "notes": "Needs LSF recognition first."
+    },
+    "text_to_sign": {
+      "status": "planned",
+      "provider": "phrase-library",
+      "models": [],
+      "options": {},
+      "notes": "Finds complete phrases recorded by LSF signers. No recordings are included yet. Free translation is not available."
+    },
+    "sign_generation": {
+      "status": "planned",
+      "provider": "phrase-video",
+      "models": [],
+      "options": {},
+      "notes": "Plays approved human recordings. There is no avatar."
+    }
+  },
+  "phrase_library": "phrases/phrases.json",
+  "automatic_identification": false,
+  "evaluations": []
+}

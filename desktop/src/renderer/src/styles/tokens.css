@@ -1,0 +1,108 @@
+/*
+ * Colour carries one meaning in Gestura: teal is signing, amber is speech, everywhere.
+ * Main actions use plain ink so that they never look like one of the two channels.
+ */
+:root {
+  --font: "Golos Text Variable", system-ui, sans-serif;
+
+  --ground: #eef2f6;
+  --surface: #ffffff;
+  --raised: #f7f9fb;
+  --ink: #0d1b2e;
+  --muted: #4a5b70;
+  --line: #ccd6e0;
+  --control-line: #7b8ca0;
+
+  --action: #0d1b2e;
+  --action-hover: #22364f;
+  --on-action: #ffffff;
+
+  --sign: #006d75;
+  --sign-tint: #dcf1f1;
+  --speech: #8a4f00;
+  --speech-tint: #fdeed3;
+
+  --good: #17653a;
+  --good-tint: #dff2e6;
+  --alert: #b3202f;
+  --alert-tint: #fbe4e6;
+  --on-alert: #ffffff;
+  --focus: #1a5fd0;
+
+  --stage: #0b1626;
+  --on-stage: #eaf1f8;
+
+  --radius: 0.625rem;
+  --radius-large: 0.875rem;
+  --shadow: 0 1px 2px rgb(13 27 46 / 8%), 0 4px 16px rgb(13 27 46 / 6%);
+  --speed: 160ms;
+}
+
+:root[data-theme="dark"] {
+  --ground: #0b1626;
+  --surface: #122136;
+  --raised: #182b45;
+  --ink: #eaf1f8;
+  --muted: #a9bacd;
+  --line: #2b4160;
+  --control-line: #7790ae;
+
+  --action: #eaf1f8;
+  --action-hover: #ffffff;
+  --on-action: #0d1b2e;
+
+  --sign: #5bd8d5;
+  --sign-tint: #0f3a44;
+  --speech: #ffc55c;
+  --speech-tint: #3d2f12;
+
+  --good: #7fdca2;
+  --good-tint: #143a28;
+  --alert: #ff9aa4;
+  --alert-tint: #451c26;
+  --on-alert: #2a0a10;
+  --focus: #8ab8ff;
+
+  --stage: #060d18;
+  --shadow: none;
+}
+
+:root[data-contrast="high"] {
+  --ground: #ffffff;
+  --surface: #ffffff;
+  --raised: #ffffff;
+  --ink: #000000;
+  --muted: #1c1c1c;
+  --line: #000000;
+  --control-line: #000000;
+  --action: #000000;
+  --action-hover: #333333;
+  --sign: #004b50;
+  --speech: #5e3600;
+  --good: #00401d;
+  --alert: #8a0010;
+  --focus: #0033cc;
+  --shadow: none;
+}
+
+:root[data-contrast="high"][data-theme="dark"] {
+  --ground: #000000;
+  --surface: #000000;
+  --raised: #000000;
+  --ink: #ffffff;
+  --muted: #f0f0f0;
+  --line: #ffffff;
+  --control-line: #ffffff;
+  --action: #ffffff;
+  --action-hover: #dddddd;
+  --on-action: #000000;
+  --sign: #7ffcf8;
+  --sign-tint: #00282b;
+  --speech: #ffd98a;
+  --speech-tint: #2b1f00;
+  --good: #9dffc0;
+  --good-tint: #002b12;
+  --alert: #ffb8bf;
+  --alert-tint: #38000a;
+  --focus: #ffff00;
+}

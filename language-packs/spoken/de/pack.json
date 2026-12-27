@@ -1,0 +1,125 @@
+{
+  "$schema": "../../../schemas/spoken-language-pack.schema.json",
+  "schema_version": 1,
+  "kind": "spoken",
+  "id": "de",
+  "iso_639_3": "deu",
+  "name": "German",
+  "endonym": "Deutsch",
+  "locale": "de",
+  "direction": "ltr",
+  "pack_version": "0.1.0",
+  "priority": 2,
+  "variants": [
+    {
+      "id": "de-DE",
+      "name": "Germany",
+      "notes": null
+    },
+    {
+      "id": "de-AT",
+      "name": "Austria",
+      "notes": null
+    },
+    {
+      "id": "de-CH",
+      "name": "Switzerland (Standard German)",
+      "notes": "Swiss Standard German writes ss instead of ß."
+    }
+  ],
+  "dictionary": null,
+  "datasets": [
+    {
+      "name": "FLEURS",
+      "url": "https://storage.googleapis.com/xtreme_translations/FLEURS102/",
+      "content": "Read sentences with transcripts, dev and test splits.",
+      "licence": "CC BY 4.0",
+      "licence_confirmed": false,
+      "commercial_use": "unknown",
+      "notes": "Used here only to measure word error rate."
+    }
+  ],
+  "capabilities": {
+    "speech_recognition": {
+      "status": "experimental",
+      "provider": "sherpa-onnx",
+      "models": [
+        "parakeet-tdt-0.6b-v3",
+        "whisper-small",
+        "whisper-base"
+      ],
+      "options": {},
+      "notes": "Runs on this computer. Check important words before relying on them. For Swiss dialects choose Swiss German."
+    },
+    "speech_synthesis": {
+      "status": "experimental",
+      "provider": "piper",
+      "models": [
+        "piper-de_de-thorsten-medium"
+      ],
+      "options": {},
+      "notes": "One voice, trained on Standard German from Germany."
+    }
+  },
+  "prompts": {
+    "please_repeat": "Könnten Sie das bitte wiederholen?",
+    "did_you_mean": "Meinten Sie:"
+  },
+  "evaluations": [
+    {
+      "capability": "speech_recognition",
+      "metric": "wer",
+      "value": 6.2,
+      "unit": "%",
+      "dataset": "FLEURS (dev)",
+      "samples": 100,
+      "model": "Parakeet TDT 0.6B v3",
+      "date": "2026-12-27",
+      "conditions": "Read sentences, clear recording."
+    },
+    {
+      "capability": "speech_recognition",
+      "metric": "wer",
+      "value": 49.1,
+      "unit": "%",
+      "dataset": "FLEURS (dev)",
+      "samples": 40,
+      "model": "Parakeet TDT 0.6B v3",
+      "date": "2026-12-27",
+      "conditions": "Read sentences with added noise, SNR 0 dB."
+    },
+    {
+      "capability": "speech_recognition",
+      "metric": "wer",
+      "value": 24.9,
+      "unit": "%",
+      "dataset": "FLEURS (dev)",
+      "samples": 40,
+      "model": "Parakeet TDT 0.6B v3",
+      "date": "2026-12-27",
+      "conditions": "Read sentences with added noise, SNR 5 dB."
+    },
+    {
+      "capability": "speech_recognition",
+      "metric": "wer",
+      "value": 22.8,
+      "unit": "%",
+      "dataset": "FLEURS (dev)",
+      "samples": 100,
+      "model": "Whisper base",
+      "date": "2026-12-27",
+      "conditions": "Read sentences, clear recording."
+    },
+    {
+      "capability": "speech_recognition",
+      "metric": "wer",
+      "value": 10.6,
+      "unit": "%",
+      "dataset": "FLEURS (dev)",
+      "samples": 100,
+      "model": "Whisper small",
+      "date": "2026-12-27",
+      "conditions": "Read sentences, clear recording."
+    }
+  ]
+}

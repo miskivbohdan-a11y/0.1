@@ -1,0 +1,59 @@
+{
+  "name": "gestura",
+  "productName": "Gestura",
+  "version": "0.2.0",
+  "description": "Real-time communication between sign language users and people who do not sign.",
+  "private": true,
+  "type": "module",
+  "main": "out/main/index.js",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "setup": "npm run setup:engine && npm run setup:vision",
+    "setup:engine": "uv sync --project engine",
+    "setup:vision": "node scripts/fetch-vision-assets.mjs",
+    "dev": "electron-vite dev",
+    "build": "tsc && electron-vite build",
+    "start": "npm run build && electron .",
+    "lint": "biome check",
+    "test": "vitest run",
+    "test:engine": "cd engine && uv run pytest",
+    "test:e2e": "npm run build && playwright test",
+    "schemas": "cd engine && uv run python -m gestura export-schemas ../schemas",
+    "validate-packs": "cd engine && uv run python -m gestura validate-packs ../language-packs",
+    "bundle:engine": "node scripts/bundle-engine.mjs",
+    "dist": "npm run build && npm run bundle:engine && electron-builder",
+    "dist:windows": "npm run build && node scripts/bundle-engine.mjs --windows && electron-builder --win --x64",
+    "test:packaged": "node desktop/tests/e2e/packaged.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "^2.6.12",
+    "@playwright/test": "^1.66.1",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource-variable/golos-text": "^6.0.0",
+    "@mediapipe/tasks-vision": "^1.5.0",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "homepage": "https://example.invalid/gestura",
+  "desktopName": "gestura.desktop"
+}

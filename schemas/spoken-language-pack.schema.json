@@ -1,0 +1,470 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Capability": {
+      "enum": [
+        "speech_recognition",
+        "speech_synthesis",
+        "sign_recognition",
+        "sign_to_text",
+        "text_to_sign",
+        "sign_generation"
+      ],
+      "title": "Capability",
+      "type": "string"
+    },
+    "CapabilityConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/SupportStatus"
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Registered provider id.",
+          "title": "Provider"
+        },
+        "models": {
+          "description": "Model ids, best first.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Models",
+          "type": "array"
+        },
+        "options": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          },
+          "title": "Options",
+          "type": "object"
+        },
+        "notes": {
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "notes"
+      ],
+      "title": "CapabilityConfig",
+      "type": "object"
+    },
+    "DatasetReference": {
+      "additionalProperties": false,
+      "description": "A dataset that could train or evaluate this language. Listing one grants no rights.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "content": {
+          "title": "Content",
+          "type": "string"
+        },
+        "licence": {
+          "description": "Licence as reported by the named source.",
+          "title": "Licence",
+          "type": "string"
+        },
+        "licence_confirmed": {
+          "description": "True only after someone read the licence text at its official source.",
+          "title": "Licence Confirmed",
+          "type": "boolean"
+        },
+        "commercial_use": {
+          "enum": [
+            "allowed",
+            "not_allowed",
+            "unknown"
+          ],
+          "title": "Commercial Use",
+          "type": "string"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "name",
+        "content",
+        "licence",
+        "licence_confirmed",
+        "commercial_use"
+      ],
+      "title": "DatasetReference",
+      "type": "object"
+    },
+    "DictionaryResource": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_-]*(\\.[A-Za-z0-9_-]+)*(/[A-Za-z0-9_][A-Za-z0-9_-]*(\\.[A-Za-z0-9_-]+)*)*$",
+          "title": "Path",
+          "type": "string"
+        },
+        "entries": {
+          "minimum": 1,
+          "title": "Entries",
+          "type": "integer"
+        },
+        "licence": {
+          "title": "Licence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "entries",
+        "licence"
+      ],
+      "title": "DictionaryResource",
+      "type": "object"
+    },
+    "Evaluation": {
+      "additionalProperties": false,
+      "properties": {
+        "capability": {
+          "$ref": "#/$defs/Capability"
+        },
+        "metric": {
+          "$ref": "#/$defs/Metric"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "dataset": {
+          "title": "Dataset",
+          "type": "string"
+        },
+        "samples": {
+          "minimum": 1,
+          "title": "Samples",
+          "type": "integer"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "date": {
+          "format": "date",
+          "title": "Date",
+          "type": "string"
+        },
+        "conditions": {
+          "description": "What the number covers, and what it does not.",
+          "title": "Conditions",
+          "type": "string"
+        },
+        "human": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HumanEvaluation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "capability",
+        "metric",
+        "value",
+        "unit",
+        "dataset",
+        "samples",
+        "model",
+        "date",
+        "conditions"
+      ],
+      "title": "Evaluation",
+      "type": "object"
+    },
+    "HumanEvaluation": {
+      "additionalProperties": false,
+      "properties": {
+        "native_signers": {
+          "minimum": 0,
+          "title": "Native Signers",
+          "type": "integer"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "report_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Report Url"
+        }
+      },
+      "required": [
+        "native_signers",
+        "method"
+      ],
+      "title": "HumanEvaluation",
+      "type": "object"
+    },
+    "Metric": {
+      "enum": [
+        "wer",
+        "cer",
+        "mos",
+        "bleu",
+        "human_adequacy",
+        "human_comprehension",
+        "isolated_sign_accuracy"
+      ],
+      "title": "Metric",
+      "type": "string"
+    },
+    "SpokenPrompts": {
+      "additionalProperties": false,
+      "description": "Fixed sentences the app shows or speaks. Written by people, never machine translated.",
+      "properties": {
+        "please_repeat": {
+          "title": "Please Repeat",
+          "type": "string"
+        },
+        "did_you_mean": {
+          "title": "Did You Mean",
+          "type": "string"
+        }
+      },
+      "required": [
+        "please_repeat",
+        "did_you_mean"
+      ],
+      "title": "SpokenPrompts",
+      "type": "object"
+    },
+    "SupportStatus": {
+      "description": "How mature a capability is, independent of whether it is installed.",
+      "enum": [
+        "production_ready",
+        "experimental",
+        "planned",
+        "unavailable"
+      ],
+      "title": "SupportStatus",
+      "type": "string"
+    },
+    "Variant": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "title": "Variant",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "$Schema"
+    },
+    "schema_version": {
+      "const": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "id": {
+      "pattern": "^[a-z]{2,3}(-[a-z0-9]{2,8})*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "iso_639_3": {
+      "pattern": "^[a-z]{3}$",
+      "title": "Iso 639 3",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "endonym": {
+      "title": "Endonym",
+      "type": "string"
+    },
+    "pack_version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Pack Version",
+      "type": "string"
+    },
+    "priority": {
+      "default": 100,
+      "description": "Place in menus. Below 100: one of the main languages.",
+      "minimum": 1,
+      "title": "Priority",
+      "type": "integer"
+    },
+    "variants": {
+      "items": {
+        "$ref": "#/$defs/Variant"
+      },
+      "title": "Variants",
+      "type": "array"
+    },
+    "dictionary": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DictionaryResource"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "datasets": {
+      "items": {
+        "$ref": "#/$defs/DatasetReference"
+      },
+      "title": "Datasets",
+      "type": "array"
+    },
+    "evaluations": {
+      "items": {
+        "$ref": "#/$defs/Evaluation"
+      },
+      "title": "Evaluations",
+      "type": "array"
+    },
+    "kind": {
+      "const": "spoken",
+      "title": "Kind",
+      "type": "string"
+    },
+    "locale": {
+      "description": "BCP 47 tag used for text rendering.",
+      "title": "Locale",
+      "type": "string"
+    },
+    "direction": {
+      "default": "ltr",
+      "enum": [
+        "ltr",
+        "rtl"
+      ],
+      "title": "Direction",
+      "type": "string"
+    },
+    "capabilities": {
+      "additionalProperties": {
+        "$ref": "#/$defs/CapabilityConfig"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/Capability"
+      },
+      "title": "Capabilities",
+      "type": "object"
+    },
+    "prompts": {
+      "$ref": "#/$defs/SpokenPrompts"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "iso_639_3",
+    "name",
+    "endonym",
+    "pack_version",
+    "kind",
+    "locale",
+    "capabilities",
+    "prompts"
+  ],
+  "title": "SpokenLanguagePack",
+  "type": "object"
+}

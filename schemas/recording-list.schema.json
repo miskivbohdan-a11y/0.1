@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "RecordingItem": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/RecordingKind"
+        },
+        "group": {
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+          "title": "Group",
+          "type": "string"
+        },
+        "texts": {
+          "description": "The meaning to sign, not words to copy.",
+          "patternProperties": {
+            "^[a-z]{2,3}(-[a-z0-9]{2,8})*$": {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "title": "Texts",
+          "type": "object"
+        },
+        "hint": {
+          "anyOf": [
+            {
+              "patternProperties": {
+                "^[a-z]{2,3}(-[a-z0-9]{2,8})*$": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hint"
+        },
+        "takes": {
+          "anyOf": [
+            {
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Takes"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "group",
+        "texts"
+      ],
+      "title": "RecordingItem",
+      "type": "object"
+    },
+    "RecordingKind": {
+      "enum": [
+        "phrase",
+        "other_signing",
+        "no_signing"
+      ],
+      "title": "RecordingKind",
+      "type": "string"
+    },
+    "Review": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/ReviewStatus"
+        },
+        "reviewer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewer"
+        },
+        "reviewer_is_native_signer": {
+          "default": false,
+          "title": "Reviewer Is Native Signer",
+          "type": "boolean"
+        },
+        "reviewed_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewed On"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Review",
+      "type": "object"
+    },
+    "ReviewStatus": {
+      "enum": [
+        "draft",
+        "approved",
+        "rejected"
+      ],
+      "title": "ReviewStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Messages of one situation that signers record in their own natural way.",
+  "properties": {
+    "$schema": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "$Schema"
+    },
+    "schema_version": {
+      "const": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "id": {
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "sign_language": {
+      "pattern": "^[a-z]{2,3}(-[a-z0-9]{2,8})*$",
+      "title": "Sign Language",
+      "type": "string"
+    },
+    "written_language": {
+      "description": "Every text exists at least in this language.",
+      "pattern": "^[a-z]{2,3}(-[a-z0-9]{2,8})*$",
+      "title": "Written Language",
+      "type": "string"
+    },
+    "title": {
+      "patternProperties": {
+        "^[a-z]{2,3}(-[a-z0-9]{2,8})*$": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "title": "Title",
+      "type": "object"
+    },
+    "situation": {
+      "patternProperties": {
+        "^[a-z]{2,3}(-[a-z0-9]{2,8})*$": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "title": "Situation",
+      "type": "object"
+    },
+    "review": {
+      "$ref": "#/$defs/Review"
+    },
+    "takes_per_person": {
+      "maximum": 50,
+      "minimum": 1,
+      "title": "Takes Per Person",
+      "type": "integer"
+    },
+    "groups": {
+      "patternProperties": {
+        "^[a-z0-9][a-z0-9-]{0,63}$": {
+          "patternProperties": {
+            "^[a-z]{2,3}(-[a-z0-9]{2,8})*$": {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "title": "Groups",
+      "type": "object"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/RecordingItem"
+      },
+      "minItems": 1,
+      "title": "Items",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "sign_language",
+    "written_language",
+    "title",
+    "situation",
+    "review",
+    "takes_per_person",
+    "groups",
+    "items"
+  ],
+  "title": "RecordingList",
+  "type": "object"
+}

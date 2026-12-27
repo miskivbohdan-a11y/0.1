@@ -1,0 +1,55 @@
+appId: app.gestura.desktop
+productName: Gestura
+directories:
+  buildResources: packaging
+  output: dist
+files:
+  - out/**
+  - package.json
+  # Everything the app needs is already bundled into out/.
+  - '!node_modules/**'
+extraResources:
+  - from: build/engine
+    to: engine
+  - from: language-packs
+    to: language-packs
+asar: true
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+artifactName: ${productName}-${version}-${os}-${arch}.${ext}
+# package.json: replace the homepage too, or the deb shows a placeholder.
+npmRebuild: false
+publish: null
+
+linux:
+  target: [AppImage, deb]
+  category: Utility
+  syncDesktopName: true
+  synopsis: Communication between sign language users and people who do not sign
+  # Replace with the real publisher before a release.
+  maintainer: Gestura project <maintainer@example.invalid>
+  vendor: Gestura project
+deb:
+  compression: gz # xz saves 20% but takes minutes
+  depends: [libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6, xdg-utils, libatspi2.0-0, libuuid1, libsecret-1-0]
+
+win:
+  target: [nsis]
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+
+mac:
+  target: [dmg]
+  category: public.app-category.utilities
+  hardenedRuntime: true
+  entitlements: packaging/entitlements.mac.plist
+  entitlementsInherit: packaging/entitlements.mac.plist
+  extendInfo:
+    NSMicrophoneUsageDescription: Gestura turns speech into text on this computer. Audio is not saved.
+    NSCameraUsageDescription: Gestura follows hands, face and body on this computer. Video is not saved.

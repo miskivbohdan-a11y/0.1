@@ -1,0 +1,252 @@
+{
+  "models": [
+    {
+      "id": "parakeet-tdt-0.6b-v3",
+      "kind": "speech_recognition",
+      "family": "parakeet",
+      "name": "Parakeet TDT 0.6B v3",
+      "summary": "Recommended. Most accurate option, and the only one that reports how confident it is.",
+      "languages": [
+        "uk",
+        "en",
+        "de",
+        "fr",
+        "it"
+      ],
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2",
+      "sha256": "45894326b0394a80b928be7f80dad937e94275acd0ebbd8de356c95f4d539f9d",
+      "download_bytes": 488140948,
+      "archive_root": "sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8",
+      "files": {
+        "encoder": "encoder.int8.onnx",
+        "encoder_weights": "encoder.int8.weights",
+        "decoder": "decoder.int8.onnx",
+        "joiner": "joiner.int8.onnx",
+        "tokens": "tokens.txt"
+      },
+      "reports_confidence": true,
+      "detects_language": false,
+      "licence": {
+        "name": "CC BY 4.0",
+        "commercial_use": "allowed",
+        "notes": "NVIDIA NeMo Parakeet. Attribution required."
+      }
+    },
+    {
+      "id": "whisper-base",
+      "kind": "speech_recognition",
+      "family": "whisper",
+      "name": "Whisper Base",
+      "summary": "Smaller download. Needed for automatic language detection. Reports no confidence.",
+      "languages": [
+        "uk",
+        "en",
+        "de",
+        "fr",
+        "it",
+        "gsw"
+      ],
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-base.tar.bz2",
+      "sha256": "911b2083efd7c0dca2ac3b358b75222660dc09fb716d64fbfc417ba6c99ff3de",
+      "download_bytes": 207557382,
+      "archive_root": "sherpa-onnx-whisper-base",
+      "files": {
+        "encoder": "base-encoder.int8.onnx",
+        "decoder": "base-decoder.int8.onnx",
+        "tokens": "base-tokens.txt"
+      },
+      "reports_confidence": false,
+      "detects_language": true,
+      "licence": {
+        "name": "MIT",
+        "commercial_use": "allowed",
+        "notes": "OpenAI Whisper weights, converted to ONNX by the sherpa-onnx project."
+      }
+    },
+    {
+      "id": "whisper-small",
+      "kind": "speech_recognition",
+      "family": "whisper",
+      "name": "Whisper Small",
+      "summary": "Better than Base but slower. Used for Swiss German. Reports no confidence.",
+      "languages": [
+        "uk",
+        "en",
+        "de",
+        "fr",
+        "it",
+        "gsw"
+      ],
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.tar.bz2",
+      "sha256": "486a46afbb7ba798507190ffe02fea2dd726049af212e774537efac6afb210a6",
+      "download_bytes": 639387718,
+      "archive_root": "sherpa-onnx-whisper-small",
+      "files": {
+        "encoder": "small-encoder.int8.onnx",
+        "decoder": "small-decoder.int8.onnx",
+        "tokens": "small-tokens.txt"
+      },
+      "reports_confidence": false,
+      "detects_language": true,
+      "licence": {
+        "name": "MIT",
+        "commercial_use": "allowed",
+        "notes": "OpenAI Whisper weights, converted to ONNX by the sherpa-onnx project."
+      }
+    },
+    {
+      "id": "piper-uk_ua-ukrainian_tts-medium",
+      "kind": "speech_synthesis",
+      "family": "piper",
+      "name": "Ukrainian: Lada, Mykyta, Tetiana",
+      "summary": "Offline synthetic voice.",
+      "languages": [
+        "uk"
+      ],
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-uk_UA-ukrainian_tts-medium.tar.bz2",
+      "sha256": "92be6ff21ebb1cbcc0c71121a6437db8d060cee5785287aaa6a19a2548f59c03",
+      "download_bytes": 80355083,
+      "archive_root": "vits-piper-uk_UA-ukrainian_tts-medium",
+      "files": {
+        "model": "uk_UA-ukrainian_tts-medium.onnx",
+        "tokens": "tokens.txt",
+        "config": "uk_UA-ukrainian_tts-medium.onnx.json"
+      },
+      "speakers": {
+        "lada": 0,
+        "mykyta": 1,
+        "tetiana": 2
+      },
+      "licence": {
+        "name": "CC0 (training data)",
+        "commercial_use": "allowed",
+        "notes": null
+      }
+    },
+    {
+      "id": "piper-en_gb-alba-medium",
+      "kind": "speech_synthesis",
+      "family": "piper",
+      "name": "English (UK): Alba",
+      "summary": "Offline synthetic voice.",
+      "languages": [
+        "en"
+      ],
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_GB-alba-medium.tar.bz2",
+      "sha256": "fcd45962906933eec4431d3688f7d74aaac8713c87c6717f91fd3b23463aa1a1",
+      "download_bytes": 67212349,
+      "archive_root": "vits-piper-en_GB-alba-medium",
+      "files": {
+        "model": "en_GB-alba-medium.onnx",
+        "tokens": "tokens.txt",
+        "config": "en_GB-alba-medium.onnx.json"
+      },
+      "speakers": {},
+      "licence": {
+        "name": "CC BY 4.0 (training data)",
+        "commercial_use": "review_required",
+        "notes": "Fine-tuned from the Piper 'lessac' voice, whose training data has restrictive terms. Get legal review before commercial use."
+      }
+    },
+    {
+      "id": "piper-en_us-ljspeech-medium",
+      "kind": "speech_synthesis",
+      "family": "piper",
+      "name": "English (US): LJ",
+      "summary": "Offline synthetic voice.",
+      "languages": [
+        "en"
+      ],
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-ljspeech-medium.tar.bz2",
+      "sha256": "3dfb4b759d8be032a4903a9538d128b0fda2a06ab1de6cbc2d93a97e2dd83dba",
+      "download_bytes": 67169893,
+      "archive_root": "vits-piper-en_US-ljspeech-medium",
+      "files": {
+        "model": "en_US-ljspeech-medium.onnx",
+        "tokens": "tokens.txt",
+        "config": "en_US-ljspeech-medium.onnx.json"
+      },
+      "speakers": {},
+      "licence": {
+        "name": "Public domain (training data)",
+        "commercial_use": "allowed",
+        "notes": null
+      }
+    },
+    {
+      "id": "piper-de_de-thorsten-medium",
+      "kind": "speech_synthesis",
+      "family": "piper",
+      "name": "German: Thorsten",
+      "summary": "Offline synthetic voice.",
+      "languages": [
+        "de"
+      ],
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-de_DE-thorsten-medium.tar.bz2",
+      "sha256": "50487d9c95fdf2191f31d2588569381063ba1591dcd4c7d4bdd30f12b2191714",
+      "download_bytes": 67214254,
+      "archive_root": "vits-piper-de_DE-thorsten-medium",
+      "files": {
+        "model": "de_DE-thorsten-medium.onnx",
+        "tokens": "tokens.txt",
+        "config": "de_DE-thorsten-medium.onnx.json"
+      },
+      "speakers": {},
+      "licence": {
+        "name": "CC0 (training data)",
+        "commercial_use": "review_required",
+        "notes": "Fine-tuned from the Piper 'lessac' voice, whose training data has restrictive terms. Get legal review before commercial use."
+      }
+    },
+    {
+      "id": "piper-fr_fr-siwis-medium",
+      "kind": "speech_synthesis",
+      "family": "piper",
+      "name": "French: Siwis",
+      "summary": "Offline synthetic voice.",
+      "languages": [
+        "fr"
+      ],
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-fr_FR-siwis-medium.tar.bz2",
+      "sha256": "375909aa30842b3a4efa10b1beb1d761af792960ae6873b4d53889f96c66195b",
+      "download_bytes": 67207459,
+      "archive_root": "vits-piper-fr_FR-siwis-medium",
+      "files": {
+        "model": "fr_FR-siwis-medium.onnx",
+        "tokens": "tokens.txt",
+        "config": "fr_FR-siwis-medium.onnx.json"
+      },
+      "speakers": {},
+      "licence": {
+        "name": "CC BY 4.0 (training data)",
+        "commercial_use": "review_required",
+        "notes": "Fine-tuned from the Piper 'lessac' voice, whose training data has restrictive terms. Get legal review before commercial use."
+      }
+    },
+    {
+      "id": "piper-it_it-paola-medium",
+      "kind": "speech_synthesis",
+      "family": "piper",
+      "name": "Italian: Paola",
+      "summary": "Offline synthetic voice.",
+      "languages": [
+        "it"
+      ],
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-it_IT-paola-medium.tar.bz2",
+      "sha256": "7541f75778afa164e44e34baaef63befad7698595df26a95ca944b63ef1a16b4",
+      "download_bytes": 67221173,
+      "archive_root": "vits-piper-it_IT-paola-medium",
+      "files": {
+        "model": "it_IT-paola-medium.onnx",
+        "tokens": "tokens.txt",
+        "config": "it_IT-paola-medium.onnx.json"
+      },
+      "speakers": {},
+      "licence": {
+        "name": "See voice dataset page",
+        "commercial_use": "review_required",
+        "notes": "Fine-tuned from the Piper 'lessac' voice, whose training data has restrictive terms. Get legal review before commercial use."
+      }
+    }
+  ]
+}

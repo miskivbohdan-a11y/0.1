@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../schemas/sign-language-pack.schema.json",
+  "schema_version": 1,
+  "kind": "sign",
+  "id": "bfi",
+  "iso_639_3": "bfi",
+  "name": "British Sign Language",
+  "abbreviation": "BSL",
+  "endonym": "British Sign Language",
+  "region": "United Kingdom",
+  "pack_version": "0.1.0",
+  "written_languages": [
+    "en"
+  ],
+  "variants": [],
+  "linguistic_notes": "Unrelated to ASL. Uses a two-handed fingerspelling alphabet. Strong regional variation, for example in numbers and colours.",
+  "dictionary": null,
+  "datasets": [
+    {
+      "name": "BOBSL",
+      "url": "https://www.robots.ox.ac.uk/~vgg/data/bobsl/",
+      "content": "About 1,400 hours of BSL-interpreted BBC programmes with English subtitles.",
+      "licence": "Non-commercial research agreement with the BBC.",
+      "licence_confirmed": false,
+      "commercial_use": "not_allowed",
+      "notes": "Interpreted signing. Access can be withdrawn."
+    }
+  ],
+  "capabilities": {
+    "sign_recognition": {
+      "status": "unavailable",
+      "provider": null,
+      "models": [],
+      "options": {},
+      "notes": "No trained BSL recognition model with suitable data rights is available. The camera shows tracking only."
+    },
+    "sign_to_text": {
+      "status": "unavailable",
+      "provider": null,
+      "models": [],
+      "options": {},
+      "notes": "Needs BSL recognition first."
+    },
+    "text_to_sign": {
+      "status": "planned",
+      "provider": "phrase-library",
+      "models": [],
+      "options": {},
+      "notes": "Finds complete phrases recorded by BSL signers. No recordings are included yet. Free translation is not available."
+    },
+    "sign_generation": {
+      "status": "planned",
+      "provider": "phrase-video",
+      "models": [],
+      "options": {},
+      "notes": "Plays approved human recordings. There is no avatar."
+    }
+  },
+  "phrase_library": "phrases/phrases.json",
+  "automatic_identification": false,
+  "evaluations": []
+}

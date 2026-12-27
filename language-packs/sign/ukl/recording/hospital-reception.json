@@ -1,0 +1,697 @@
+{
+  "$schema": "../../../../schemas/recording-list.schema.json",
+  "schema_version": 1,
+  "id": "hospital-reception",
+  "sign_language": "ukl",
+  "written_language": "uk",
+  "title": {
+    "uk": "Реєстратура лікарні",
+    "de": "Empfang im Krankenhaus",
+    "en": "Hospital reception"
+  },
+  "situation": {
+    "uk": "Глуха людина звертається до працівника реєстратури, який не знає жестової мови.",
+    "de": "Eine gehörlose Person spricht am Empfang mit jemandem, der keine Gebärdensprache kann.",
+    "en": "A Deaf person talks to a receptionist who does not know sign language."
+  },
+  "review": {
+    "status": "draft"
+  },
+  "takes_per_person": 3,
+  "groups": {
+    "talking": {
+      "uk": "Спілкування",
+      "de": "Verständigung",
+      "en": "Talking"
+    },
+    "appointments": {
+      "uk": "Запис до лікаря",
+      "de": "Termine",
+      "en": "Appointments"
+    },
+    "where-when": {
+      "uk": "Де і коли",
+      "de": "Wo und wann",
+      "en": "Where and when"
+    },
+    "pain": {
+      "uk": "Що болить",
+      "de": "Beschwerden",
+      "en": "What hurts"
+    },
+    "urgent": {
+      "uk": "Терміново",
+      "de": "Dringend",
+      "en": "Urgent"
+    },
+    "health": {
+      "uk": "Про здоров'я",
+      "de": "Gesundheit",
+      "en": "Health"
+    },
+    "papers": {
+      "uk": "Документи й оплата",
+      "de": "Unterlagen und Bezahlung",
+      "en": "Papers and payment"
+    },
+    "not-guessing": {
+      "uk": "Щоб модель уміла не вгадувати",
+      "de": "Damit das Modell nicht rät",
+      "en": "So that the model does not guess"
+    }
+  },
+  "items": [
+    {
+      "id": "good-day",
+      "kind": "phrase",
+      "group": "talking",
+      "texts": {
+        "uk": "Добрий день.",
+        "de": "Guten Tag.",
+        "en": "Good day."
+      }
+    },
+    {
+      "id": "i-am-deaf",
+      "kind": "phrase",
+      "group": "talking",
+      "texts": {
+        "uk": "Я не чую.",
+        "de": "Ich bin gehörlos.",
+        "en": "I am deaf."
+      }
+    },
+    {
+      "id": "need-interpreter",
+      "kind": "phrase",
+      "group": "talking",
+      "texts": {
+        "uk": "Мені потрібен перекладач жестової мови.",
+        "de": "Ich brauche eine Gebärdensprachdolmetscherin oder einen Gebärdensprachdolmetscher.",
+        "en": "I need a sign language interpreter."
+      }
+    },
+    {
+      "id": "write-it-down",
+      "kind": "phrase",
+      "group": "talking",
+      "texts": {
+        "uk": "Напишіть це, будь ласка.",
+        "de": "Bitte schreiben Sie es auf.",
+        "en": "Please write it down."
+      }
+    },
+    {
+      "id": "repeat-please",
+      "kind": "phrase",
+      "group": "talking",
+      "texts": {
+        "uk": "Повторіть, будь ласка.",
+        "de": "Bitte wiederholen Sie das.",
+        "en": "Please repeat."
+      }
+    },
+    {
+      "id": "i-understand",
+      "kind": "phrase",
+      "group": "talking",
+      "texts": {
+        "uk": "Я розумію.",
+        "de": "Ich verstehe.",
+        "en": "I understand."
+      }
+    },
+    {
+      "id": "i-do-not-understand",
+      "kind": "phrase",
+      "group": "talking",
+      "texts": {
+        "uk": "Я не розумію.",
+        "de": "Ich verstehe das nicht.",
+        "en": "I do not understand."
+      }
+    },
+    {
+      "id": "yes",
+      "kind": "phrase",
+      "group": "talking",
+      "texts": {
+        "uk": "Так.",
+        "de": "Ja.",
+        "en": "Yes."
+      }
+    },
+    {
+      "id": "no",
+      "kind": "phrase",
+      "group": "talking",
+      "texts": {
+        "uk": "Ні.",
+        "de": "Nein.",
+        "en": "No."
+      }
+    },
+    {
+      "id": "thank-you",
+      "kind": "phrase",
+      "group": "talking",
+      "texts": {
+        "uk": "Дякую.",
+        "de": "Danke.",
+        "en": "Thank you."
+      }
+    },
+    {
+      "id": "have-appointment",
+      "kind": "phrase",
+      "group": "appointments",
+      "texts": {
+        "uk": "У мене є запис до лікаря.",
+        "de": "Ich habe einen Arzttermin.",
+        "en": "I have a doctor's appointment."
+      }
+    },
+    {
+      "id": "book-appointment",
+      "kind": "phrase",
+      "group": "appointments",
+      "texts": {
+        "uk": "Я хочу записатися до лікаря.",
+        "de": "Ich möchte einen Arzttermin vereinbaren.",
+        "en": "I want to make an appointment."
+      }
+    },
+    {
+      "id": "doctor-today",
+      "kind": "phrase",
+      "group": "appointments",
+      "texts": {
+        "uk": "Мені потрібен лікар сьогодні.",
+        "de": "Ich brauche heute einen Arzt.",
+        "en": "I need a doctor today."
+      }
+    },
+    {
+      "id": "cancel-appointment",
+      "kind": "phrase",
+      "group": "appointments",
+      "texts": {
+        "uk": "Я хочу скасувати запис.",
+        "de": "Ich möchte meinen Termin absagen.",
+        "en": "I want to cancel my appointment."
+      }
+    },
+    {
+      "id": "move-appointment",
+      "kind": "phrase",
+      "group": "appointments",
+      "texts": {
+        "uk": "Я хочу перенести запис на інший день.",
+        "de": "Ich möchte meinen Termin auf einen anderen Tag verschieben.",
+        "en": "I want to move my appointment to another day."
+      }
+    },
+    {
+      "id": "running-late",
+      "kind": "phrase",
+      "group": "appointments",
+      "texts": {
+        "uk": "Вибачте за запізнення.",
+        "de": "Entschuldigung für die Verspätung.",
+        "en": "Sorry for being late."
+      }
+    },
+    {
+      "id": "family-doctor",
+      "kind": "phrase",
+      "group": "appointments",
+      "texts": {
+        "uk": "Мені потрібен сімейний лікар.",
+        "de": "Ich brauche die Hausärztin oder den Hausarzt.",
+        "en": "I need the family doctor."
+      }
+    },
+    {
+      "id": "dentist",
+      "kind": "phrase",
+      "group": "appointments",
+      "texts": {
+        "uk": "Мені потрібен стоматолог.",
+        "de": "Ich brauche einen Zahnarzt.",
+        "en": "I need a dentist."
+      }
+    },
+    {
+      "id": "referral",
+      "kind": "phrase",
+      "group": "appointments",
+      "texts": {
+        "uk": "Мені потрібне направлення.",
+        "de": "Ich brauche eine Überweisung.",
+        "en": "I need a referral."
+      }
+    },
+    {
+      "id": "prescription",
+      "kind": "phrase",
+      "group": "appointments",
+      "texts": {
+        "uk": "Мені потрібен рецепт на ліки.",
+        "de": "Ich brauche ein Rezept für Medikamente.",
+        "en": "I need a prescription."
+      }
+    },
+    {
+      "id": "sick-note",
+      "kind": "phrase",
+      "group": "appointments",
+      "texts": {
+        "uk": "Мені потрібна довідка.",
+        "de": "Ich brauche eine ärztliche Bescheinigung.",
+        "en": "I need a medical certificate."
+      }
+    },
+    {
+      "id": "where-doctor-room",
+      "kind": "phrase",
+      "group": "where-when",
+      "texts": {
+        "uk": "Де кабінет лікаря?",
+        "de": "Wo ist das Sprechzimmer?",
+        "en": "Where is the doctor's room?"
+      }
+    },
+    {
+      "id": "where-tests",
+      "kind": "phrase",
+      "group": "where-when",
+      "texts": {
+        "uk": "Де здати аналізи?",
+        "de": "Wo werden die Untersuchungen gemacht?",
+        "en": "Where can I have my tests done?"
+      }
+    },
+    {
+      "id": "where-results",
+      "kind": "phrase",
+      "group": "where-when",
+      "texts": {
+        "uk": "Де отримати результати аналізів?",
+        "de": "Wo bekomme ich meine Untersuchungsergebnisse?",
+        "en": "Where do I get my test results?"
+      }
+    },
+    {
+      "id": "where-toilet",
+      "kind": "phrase",
+      "group": "where-when",
+      "texts": {
+        "uk": "Де туалет?",
+        "de": "Wo ist die Toilette?",
+        "en": "Where is the toilet?"
+      }
+    },
+    {
+      "id": "where-pharmacy",
+      "kind": "phrase",
+      "group": "where-when",
+      "texts": {
+        "uk": "Де аптека?",
+        "de": "Wo ist die Apotheke?",
+        "en": "Where is the pharmacy?"
+      }
+    },
+    {
+      "id": "where-exit",
+      "kind": "phrase",
+      "group": "where-when",
+      "texts": {
+        "uk": "Де вихід?",
+        "de": "Wo ist der Ausgang?",
+        "en": "Where is the exit?"
+      }
+    },
+    {
+      "id": "how-long-wait",
+      "kind": "phrase",
+      "group": "where-when",
+      "texts": {
+        "uk": "Скільки чекати?",
+        "de": "Wie lange muss ich warten?",
+        "en": "How long is the wait?"
+      }
+    },
+    {
+      "id": "last-in-queue",
+      "kind": "phrase",
+      "group": "where-when",
+      "texts": {
+        "uk": "Хто останній у черзі?",
+        "de": "Wer ist der Letzte in der Schlange?",
+        "en": "Who is last in the queue?"
+      }
+    },
+    {
+      "id": "signal-my-turn",
+      "kind": "phrase",
+      "group": "where-when",
+      "texts": {
+        "uk": "Покажіть мені рукою, коли буде моя черга.",
+        "de": "Bitte winken Sie mir, wenn ich an der Reihe bin.",
+        "en": "Please wave to me when it is my turn."
+      }
+    },
+    {
+      "id": "when-doctor",
+      "kind": "phrase",
+      "group": "where-when",
+      "texts": {
+        "uk": "Коли прийде лікар?",
+        "de": "Wann kommt die Ärztin oder der Arzt?",
+        "en": "When will the doctor come?"
+      }
+    },
+    {
+      "id": "pain-here",
+      "kind": "phrase",
+      "group": "pain",
+      "texts": {
+        "uk": "Болить тут.",
+        "de": "Hier tut es weh.",
+        "en": "It hurts here."
+      }
+    },
+    {
+      "id": "headache",
+      "kind": "phrase",
+      "group": "pain",
+      "texts": {
+        "uk": "У мене болить голова.",
+        "de": "Ich habe Kopfschmerzen.",
+        "en": "I have a headache."
+      }
+    },
+    {
+      "id": "stomach-ache",
+      "kind": "phrase",
+      "group": "pain",
+      "texts": {
+        "uk": "У мене болить живіт.",
+        "de": "Ich habe Bauchschmerzen.",
+        "en": "I have a stomach ache."
+      }
+    },
+    {
+      "id": "sore-throat",
+      "kind": "phrase",
+      "group": "pain",
+      "texts": {
+        "uk": "У мене болить горло.",
+        "de": "Ich habe Halsschmerzen.",
+        "en": "I have a sore throat."
+      }
+    },
+    {
+      "id": "toothache",
+      "kind": "phrase",
+      "group": "pain",
+      "texts": {
+        "uk": "У мене болить зуб.",
+        "de": "Ich habe Zahnschmerzen.",
+        "en": "I have a toothache."
+      }
+    },
+    {
+      "id": "back-pain",
+      "kind": "phrase",
+      "group": "pain",
+      "texts": {
+        "uk": "У мене болить спина.",
+        "de": "Ich habe Rückenschmerzen.",
+        "en": "My back hurts."
+      }
+    },
+    {
+      "id": "fever",
+      "kind": "phrase",
+      "group": "pain",
+      "texts": {
+        "uk": "У мене висока температура.",
+        "de": "Ich habe hohes Fieber.",
+        "en": "I have a high temperature."
+      }
+    },
+    {
+      "id": "cough",
+      "kind": "phrase",
+      "group": "pain",
+      "texts": {
+        "uk": "У мене кашель.",
+        "de": "Ich habe Husten.",
+        "en": "I have a cough."
+      }
+    },
+    {
+      "id": "nausea",
+      "kind": "phrase",
+      "group": "pain",
+      "texts": {
+        "uk": "Мене нудить.",
+        "de": "Mir ist übel.",
+        "en": "I feel sick."
+      }
+    },
+    {
+      "id": "dizzy",
+      "kind": "phrase",
+      "group": "pain",
+      "texts": {
+        "uk": "У мене паморочиться голова.",
+        "de": "Mir ist schwindelig.",
+        "en": "I feel dizzy."
+      }
+    },
+    {
+      "id": "injury",
+      "kind": "phrase",
+      "group": "pain",
+      "texts": {
+        "uk": "У мене травма.",
+        "de": "Ich bin verletzt.",
+        "en": "I am injured."
+      }
+    },
+    {
+      "id": "help",
+      "kind": "phrase",
+      "group": "urgent",
+      "texts": {
+        "uk": "Допоможіть!",
+        "de": "Hilfe!",
+        "en": "Help!"
+      }
+    },
+    {
+      "id": "feel-very-bad",
+      "kind": "phrase",
+      "group": "urgent",
+      "texts": {
+        "uk": "Мені дуже погано.",
+        "de": "Mir geht es sehr schlecht.",
+        "en": "I feel very unwell."
+      }
+    },
+    {
+      "id": "call-ambulance",
+      "kind": "phrase",
+      "group": "urgent",
+      "texts": {
+        "uk": "Викличте швидку допомогу.",
+        "de": "Rufen Sie einen Krankenwagen.",
+        "en": "Call an ambulance."
+      }
+    },
+    {
+      "id": "chest-pain",
+      "kind": "phrase",
+      "group": "urgent",
+      "texts": {
+        "uk": "У мене болить у грудях.",
+        "de": "Ich habe Schmerzen in der Brust.",
+        "en": "I have chest pain."
+      }
+    },
+    {
+      "id": "hard-to-breathe",
+      "kind": "phrase",
+      "group": "urgent",
+      "texts": {
+        "uk": "Мені важко дихати.",
+        "de": "Ich bekomme schlecht Luft.",
+        "en": "I have trouble breathing."
+      }
+    },
+    {
+      "id": "bleeding",
+      "kind": "phrase",
+      "group": "urgent",
+      "texts": {
+        "uk": "У мене кровотеча.",
+        "de": "Ich blute.",
+        "en": "I am bleeding."
+      }
+    },
+    {
+      "id": "child-unwell",
+      "kind": "phrase",
+      "group": "urgent",
+      "texts": {
+        "uk": "Моїй дитині погано.",
+        "de": "Meinem Kind geht es schlecht.",
+        "en": "My child is unwell."
+      }
+    },
+    {
+      "id": "medicine-allergy",
+      "kind": "phrase",
+      "group": "health",
+      "texts": {
+        "uk": "У мене алергія на ліки.",
+        "de": "Ich bin allergisch gegen Medikamente.",
+        "en": "I am allergic to medicine."
+      }
+    },
+    {
+      "id": "take-medicine",
+      "kind": "phrase",
+      "group": "health",
+      "texts": {
+        "uk": "Я щодня приймаю ліки.",
+        "de": "Ich nehme täglich Medikamente.",
+        "en": "I take medicine every day."
+      }
+    },
+    {
+      "id": "diabetes",
+      "kind": "phrase",
+      "group": "health",
+      "texts": {
+        "uk": "У мене діабет.",
+        "de": "Ich habe Diabetes.",
+        "en": "I have diabetes."
+      }
+    },
+    {
+      "id": "blood-pressure",
+      "kind": "phrase",
+      "group": "health",
+      "texts": {
+        "uk": "У мене високий тиск.",
+        "de": "Ich habe hohen Blutdruck.",
+        "en": "I have high blood pressure."
+      }
+    },
+    {
+      "id": "pregnant",
+      "kind": "phrase",
+      "group": "health",
+      "texts": {
+        "uk": "Я вагітна.",
+        "de": "Ich bin schwanger.",
+        "en": "I am pregnant."
+      }
+    },
+    {
+      "id": "my-documents",
+      "kind": "phrase",
+      "group": "papers",
+      "texts": {
+        "uk": "Ось мої документи.",
+        "de": "Hier sind meine Unterlagen.",
+        "en": "Here are my documents."
+      }
+    },
+    {
+      "id": "no-passport",
+      "kind": "phrase",
+      "group": "papers",
+      "texts": {
+        "uk": "У мене немає з собою паспорта.",
+        "de": "Ich habe meinen Ausweis nicht dabei.",
+        "en": "I do not have my passport with me."
+      }
+    },
+    {
+      "id": "where-sign",
+      "kind": "phrase",
+      "group": "papers",
+      "texts": {
+        "uk": "Де підписати?",
+        "de": "Wo muss ich unterschreiben?",
+        "en": "Where do I sign?"
+      }
+    },
+    {
+      "id": "read-first",
+      "kind": "phrase",
+      "group": "papers",
+      "texts": {
+        "uk": "Спочатку я хочу це прочитати.",
+        "de": "Ich möchte das zuerst lesen.",
+        "en": "I want to read this first."
+      }
+    },
+    {
+      "id": "how-much",
+      "kind": "phrase",
+      "group": "papers",
+      "texts": {
+        "uk": "Скільки це коштує?",
+        "de": "Wie viel kostet das?",
+        "en": "How much does it cost?"
+      }
+    },
+    {
+      "id": "pay-by-card",
+      "kind": "phrase",
+      "group": "papers",
+      "texts": {
+        "uk": "Можна оплатити карткою?",
+        "de": "Kann ich mit Karte zahlen?",
+        "en": "Can I pay by card?"
+      }
+    },
+    {
+      "id": "other-signing",
+      "kind": "other_signing",
+      "group": "not-guessing",
+      "texts": {
+        "uk": "Покажіть будь-яку іншу фразу, якої немає у списку.",
+        "de": "Gebärden Sie etwas anderes, das nicht in der Liste steht.",
+        "en": "Any other message that is not in the list."
+      },
+      "hint": {
+        "uk": "Щоразу іншу: про погоду, роботу, дорогу, родину.",
+        "de": "Jedes Mal etwas anderes: Wetter, Arbeit, Weg, Familie.",
+        "en": "Something new each time: weather, work, travel, family."
+      },
+      "takes": 10
+    },
+    {
+      "id": "no-signing",
+      "kind": "no_signing",
+      "group": "not-guessing",
+      "texts": {
+        "uk": "Не показуйте жестів: посидьте, поправте волосся, візьміть телефон.",
+        "de": "Bitte nicht gebärden: sitzen, Haare richten, zum Handy greifen.",
+        "en": "Everyday movement without signing."
+      },
+      "hint": {
+        "uk": "Щоразу інший рух.",
+        "de": "Jedes Mal eine andere Bewegung.",
+        "en": "A different movement each time."
+      },
+      "takes": 5
+    }
+  ]
+}

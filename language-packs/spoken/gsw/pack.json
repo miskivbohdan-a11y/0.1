@@ -1,0 +1,72 @@
+{
+  "$schema": "../../../schemas/spoken-language-pack.schema.json",
+  "schema_version": 1,
+  "kind": "spoken",
+  "id": "gsw",
+  "iso_639_3": "gsw",
+  "name": "Swiss German",
+  "endonym": "Schweizerdeutsch",
+  "locale": "gsw-CH",
+  "direction": "ltr",
+  "pack_version": "0.1.0",
+  "variants": [
+    {
+      "id": "gsw-CH-ZH",
+      "name": "Zurich",
+      "notes": null
+    },
+    {
+      "id": "gsw-CH-BE",
+      "name": "Bern",
+      "notes": null
+    },
+    {
+      "id": "gsw-CH-BS",
+      "name": "Basel",
+      "notes": null
+    },
+    {
+      "id": "gsw-CH-LU",
+      "name": "Lucerne",
+      "notes": null
+    },
+    {
+      "id": "gsw-CH-SG",
+      "name": "St. Gallen",
+      "notes": null
+    },
+    {
+      "id": "gsw-CH-VS",
+      "name": "Valais",
+      "notes": "Highest Alemannic. Expect noticeably worse recognition."
+    }
+  ],
+  "dictionary": null,
+  "datasets": [],
+  "capabilities": {
+    "speech_recognition": {
+      "status": "experimental",
+      "provider": "sherpa-onnx",
+      "models": [
+        "whisper-small",
+        "whisper-base"
+      ],
+      "options": {
+        "model_language": "de"
+      },
+      "notes": "No dedicated dialect model exists here. Whisper listens as if it were German and writes Standard German, so expect mistakes. Not measured. The chosen region does not change recognition yet."
+    },
+    "speech_synthesis": {
+      "status": "unavailable",
+      "provider": null,
+      "models": [],
+      "options": {},
+      "notes": "No Swiss German voice is available. Gestura does not substitute a Standard German voice without telling you."
+    }
+  },
+  "prompts": {
+    "please_repeat": "Könnten Sie das bitte wiederholen?",
+    "did_you_mean": "Meinten Sie:"
+  },
+  "evaluations": []
+}

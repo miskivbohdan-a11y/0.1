@@ -1,0 +1,86 @@
+{
+  "$schema": "../../../schemas/sign-language-pack.schema.json",
+  "schema_version": 1,
+  "kind": "sign",
+  "id": "gsg",
+  "iso_639_3": "gsg",
+  "name": "German Sign Language",
+  "abbreviation": "DGS",
+  "endonym": "Deutsche Gebärdensprache",
+  "region": "Germany",
+  "pack_version": "0.2.0",
+  "priority": 2,
+  "written_languages": [
+    "de",
+    "uk",
+    "en"
+  ],
+  "variants": [],
+  "linguistic_notes": "Often topic first and verb last, with non-manual marking of questions, negation and conditionals. Many everyday signs vary by region.",
+  "dictionary": null,
+  "datasets": [
+    {
+      "name": "Public DGS Corpus",
+      "url": "https://www.sign-lang.uni-hamburg.de/meinedgs/ling/license_en.html",
+      "content": "Conversations and stories by signers from across Germany, annotated.",
+      "licence": "DGS-Korpus licence: linguistic research only.",
+      "licence_confirmed": false,
+      "commercial_use": "not_allowed",
+      "notes": "Commercial use needs a separate agreement."
+    },
+    {
+      "name": "RWTH-PHOENIX-Weather 2014 T",
+      "url": "https://www-i6.informatik.rwth-aachen.de/~koller/RWTH-PHOENIX-2014-T/",
+      "content": "Interpreted TV weather forecasts with glosses and German text.",
+      "licence": "Creative Commons, reported as BY-NC-SA. Version not confirmed.",
+      "licence_confirmed": false,
+      "commercial_use": "not_allowed",
+      "notes": "Weather only. High scores on it say little about everyday conversation."
+    },
+    {
+      "name": "YouTube-SL-25",
+      "url": "https://arxiv.org/abs/2407.11144",
+      "content": "Ids of captioned signing videos. Its public list, checked on 2026-12-27, marks 1,024 videos as DGS.",
+      "licence": "Reported as CC BY 4.0 for the list of video ids only. The videos belong to their creators.",
+      "licence_confirmed": false,
+      "commercial_use": "unknown",
+      "notes": "A list for finding channels, not permission to use them. Ask each creator."
+    }
+  ],
+  "capabilities": {
+    "sign_recognition": {
+      "status": "unavailable",
+      "provider": null,
+      "models": [],
+      "options": {},
+      "notes": "No DGS model is included. You can train one for fixed messages under Train. Until then the camera shows tracking only."
+    },
+    "sign_to_text": {
+      "status": "unavailable",
+      "provider": null,
+      "models": [],
+      "options": {},
+      "notes": "Free translation is not available. A model you train recognises only the messages it was trained on."
+    },
+    "text_to_sign": {
+      "status": "planned",
+      "provider": "phrase-library",
+      "models": [],
+      "options": {},
+      "notes": "Finds complete phrases recorded by DGS signers. No recordings are included yet. Free translation is not available."
+    },
+    "sign_generation": {
+      "status": "planned",
+      "provider": "phrase-video",
+      "models": [],
+      "options": {},
+      "notes": "Plays approved human recordings. There is no avatar."
+    }
+  },
+  "phrase_library": "phrases/phrases.json",
+  "recording_lists": [
+    "recording/hospital-reception.json"
+  ],
+  "automatic_identification": false,
+  "evaluations": []
+}

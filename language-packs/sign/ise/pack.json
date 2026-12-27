@@ -1,0 +1,71 @@
+{
+  "$schema": "../../../schemas/sign-language-pack.schema.json",
+  "schema_version": 1,
+  "kind": "sign",
+  "id": "ise",
+  "iso_639_3": "ise",
+  "name": "Italian Sign Language",
+  "abbreviation": "LIS",
+  "endonym": "Lingua dei segni italiana",
+  "region": "Italy",
+  "pack_version": "0.1.0",
+  "written_languages": [
+    "it"
+  ],
+  "variants": [],
+  "linguistic_notes": "Usually verb final, with topic marking and facial grammar. Clear regional variation between cities. The Swiss variety (LIS-SI) differs and needs its own pack or variant.",
+  "dictionary": null,
+  "datasets": [
+    {
+      "name": "LIS Corpus",
+      "url": "https://www.sign-lang.uni-hamburg.de/lr/compendium/corpus/liscorpus.html",
+      "content": "Signers from ten Italian cities. Only part is annotated.",
+      "licence": "CC BY-NC-SA, version not stated.",
+      "licence_confirmed": false,
+      "commercial_use": "not_allowed",
+      "notes": null
+    },
+    {
+      "name": "A3LIS-147",
+      "url": "https://arxiv.org/abs/2512.14489",
+      "content": "147 isolated signs by 10 signers. The link is a survey that describes it.",
+      "licence": "Not found",
+      "licence_confirmed": false,
+      "commercial_use": "unknown",
+      "notes": "Isolated signs only."
+    }
+  ],
+  "capabilities": {
+    "sign_recognition": {
+      "status": "unavailable",
+      "provider": null,
+      "models": [],
+      "options": {},
+      "notes": "No trained LIS recognition model with suitable data rights is available. The camera shows tracking only."
+    },
+    "sign_to_text": {
+      "status": "unavailable",
+      "provider": null,
+      "models": [],
+      "options": {},
+      "notes": "Needs LIS recognition first."
+    },
+    "text_to_sign": {
+      "status": "planned",
+      "provider": "phrase-library",
+      "models": [],
+      "options": {},
+      "notes": "Finds complete phrases recorded by LIS signers. No recordings are included yet. Free translation is not available."
+    },
+    "sign_generation": {
+      "status": "planned",
+      "provider": "phrase-video",
+      "models": [],
+      "options": {},
+      "notes": "Plays approved human recordings. There is no avatar."
+    }
+  },
+  "phrase_library": "phrases/phrases.json",
+  "automatic_identification": false,
+  "evaluations": []
+}

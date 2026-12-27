@@ -1,0 +1,68 @@
+{
+  "$schema": "../../../schemas/sign-language-pack.schema.json",
+  "schema_version": 1,
+  "kind": "sign",
+  "id": "ils",
+  "iso_639_3": "ils",
+  "name": "International Sign",
+  "abbreviation": "IS",
+  "endonym": "International Sign",
+  "region": "International meetings of Deaf people",
+  "pack_version": "0.1.0",
+  "priority": 3,
+  "written_languages": [
+    "en",
+    "uk",
+    "de"
+  ],
+  "variants": [],
+  "linguistic_notes": "A way of signing across languages at international meetings, not a national sign language and not standardised. Signers adapt it to each other, so the same message can look very different. A model learns only the signers it has seen, and results from one group may not hold for another.",
+  "dictionary": null,
+  "datasets": [
+    {
+      "name": "YouTube-SL-25",
+      "url": "https://arxiv.org/abs/2407.11144",
+      "content": "Ids of captioned signing videos. Its public list, checked on 2026-12-27, marks 1,634 videos as International Sign.",
+      "licence": "Reported as CC BY 4.0 for the list of video ids only. The videos belong to their creators.",
+      "licence_confirmed": false,
+      "commercial_use": "unknown",
+      "notes": "A list for finding channels, not permission to use them. Ask each creator."
+    }
+  ],
+  "capabilities": {
+    "sign_recognition": {
+      "status": "unavailable",
+      "provider": null,
+      "models": [],
+      "options": {},
+      "notes": "No IS model is included. You can train one for fixed messages under Train. Until then the camera shows tracking only."
+    },
+    "sign_to_text": {
+      "status": "unavailable",
+      "provider": null,
+      "models": [],
+      "options": {},
+      "notes": "Free translation is not available. A model you train recognises only the messages it was trained on."
+    },
+    "text_to_sign": {
+      "status": "planned",
+      "provider": "phrase-library",
+      "models": [],
+      "options": {},
+      "notes": "Finds complete phrases recorded by signers experienced in International Sign. No recordings are included yet. Free translation is not available."
+    },
+    "sign_generation": {
+      "status": "planned",
+      "provider": "phrase-video",
+      "models": [],
+      "options": {},
+      "notes": "Plays approved human recordings. There is no avatar."
+    }
+  },
+  "phrase_library": "phrases/phrases.json",
+  "recording_lists": [
+    "recording/hospital-reception.json"
+  ],
+  "automatic_identification": false,
+  "evaluations": []
+}

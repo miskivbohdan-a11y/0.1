@@ -1,0 +1,97 @@
+{
+  "$schema": "../../../schemas/sign-language-pack.schema.json",
+  "schema_version": 1,
+  "kind": "sign",
+  "id": "sgg",
+  "iso_639_3": "sgg",
+  "name": "Swiss German Sign Language",
+  "abbreviation": "DSGS",
+  "endonym": "Deutschschweizer Gebärdensprache",
+  "region": "German-speaking Switzerland and Liechtenstein",
+  "pack_version": "0.1.0",
+  "written_languages": [
+    "de"
+  ],
+  "variants": [
+    {
+      "id": "sgg-CH-ZH",
+      "name": "Zurich",
+      "notes": null
+    },
+    {
+      "id": "sgg-CH-BE",
+      "name": "Bern",
+      "notes": null
+    },
+    {
+      "id": "sgg-CH-BS",
+      "name": "Basel",
+      "notes": null
+    },
+    {
+      "id": "sgg-CH-LU",
+      "name": "Lucerne",
+      "notes": null
+    },
+    {
+      "id": "sgg-CH-SG",
+      "name": "St. Gallen",
+      "notes": null
+    }
+  ],
+  "linguistic_notes": "A separate language from DGS, with regional varieties that grew around Deaf schools. Signers usually read and write Standard German, not Swiss German dialect. Mouthing is frequent.",
+  "dictionary": null,
+  "datasets": [
+    {
+      "name": "WMT-SLT (FocusNews and SRF)",
+      "url": "https://sites.google.com/view/wmt-slt-v2022/data",
+      "content": "Broadcast news in DSGS with German subtitles.",
+      "licence": "Shared-task use only. Other uses need permission from the data owners.",
+      "licence_confirmed": false,
+      "commercial_use": "not_allowed",
+      "notes": "The SRF part is interpreted signing, not signing by Deaf people for Deaf people."
+    },
+    {
+      "name": "SMILE Continuous DSGS",
+      "url": "https://www.swissubase.ch/",
+      "content": "Learner and signer recordings made for language assessment.",
+      "licence": "Not confirmed. Access through SWISSUbase.",
+      "licence_confirmed": false,
+      "commercial_use": "unknown",
+      "notes": null
+    }
+  ],
+  "capabilities": {
+    "sign_recognition": {
+      "status": "unavailable",
+      "provider": null,
+      "models": [],
+      "options": {},
+      "notes": "No trained DSGS recognition model with suitable data rights is available. The camera shows tracking only."
+    },
+    "sign_to_text": {
+      "status": "unavailable",
+      "provider": null,
+      "models": [],
+      "options": {},
+      "notes": "Needs DSGS recognition first."
+    },
+    "text_to_sign": {
+      "status": "planned",
+      "provider": "phrase-library",
+      "models": [],
+      "options": {},
+      "notes": "Finds complete phrases recorded by DSGS signers. No recordings are included yet. Free translation is not available."
+    },
+    "sign_generation": {
+      "status": "planned",
+      "provider": "phrase-video",
+      "models": [],
+      "options": {},
+      "notes": "Plays approved human recordings. There is no avatar."
+    }
+  },
+  "phrase_library": "phrases/phrases.json",
+  "automatic_identification": false,
+  "evaluations": []
+}

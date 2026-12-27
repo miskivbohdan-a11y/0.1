@@ -1,0 +1,121 @@
+{
+  "$schema": "../../../schemas/spoken-language-pack.schema.json",
+  "schema_version": 1,
+  "kind": "spoken",
+  "id": "en",
+  "iso_639_3": "eng",
+  "name": "English",
+  "endonym": "English",
+  "locale": "en",
+  "direction": "ltr",
+  "pack_version": "0.1.0",
+  "priority": 3,
+  "variants": [
+    {
+      "id": "en-GB",
+      "name": "United Kingdom",
+      "notes": null
+    },
+    {
+      "id": "en-US",
+      "name": "United States",
+      "notes": null
+    }
+  ],
+  "dictionary": null,
+  "datasets": [
+    {
+      "name": "FLEURS",
+      "url": "https://storage.googleapis.com/xtreme_translations/FLEURS102/",
+      "content": "Read sentences with transcripts, dev and test splits.",
+      "licence": "CC BY 4.0",
+      "licence_confirmed": false,
+      "commercial_use": "unknown",
+      "notes": "Used here only to measure word error rate."
+    }
+  ],
+  "capabilities": {
+    "speech_recognition": {
+      "status": "experimental",
+      "provider": "sherpa-onnx",
+      "models": [
+        "parakeet-tdt-0.6b-v3",
+        "whisper-small",
+        "whisper-base"
+      ],
+      "options": {},
+      "notes": "Runs on this computer. Check important words before relying on them."
+    },
+    "speech_synthesis": {
+      "status": "experimental",
+      "provider": "piper",
+      "models": [
+        "piper-en_gb-alba-medium",
+        "piper-en_us-ljspeech-medium"
+      ],
+      "options": {},
+      "notes": "British and American voices."
+    }
+  },
+  "prompts": {
+    "please_repeat": "Could you repeat that, please?",
+    "did_you_mean": "Did you mean:"
+  },
+  "evaluations": [
+    {
+      "capability": "speech_recognition",
+      "metric": "wer",
+      "value": 7.2,
+      "unit": "%",
+      "dataset": "FLEURS (dev)",
+      "samples": 100,
+      "model": "Parakeet TDT 0.6B v3",
+      "date": "2026-12-27",
+      "conditions": "Read sentences, clear recording."
+    },
+    {
+      "capability": "speech_recognition",
+      "metric": "wer",
+      "value": 24.7,
+      "unit": "%",
+      "dataset": "FLEURS (dev)",
+      "samples": 40,
+      "model": "Parakeet TDT 0.6B v3",
+      "date": "2026-12-27",
+      "conditions": "Read sentences with added noise, SNR 0 dB."
+    },
+    {
+      "capability": "speech_recognition",
+      "metric": "wer",
+      "value": 15.2,
+      "unit": "%",
+      "dataset": "FLEURS (dev)",
+      "samples": 40,
+      "model": "Parakeet TDT 0.6B v3",
+      "date": "2026-12-27",
+      "conditions": "Read sentences with added noise, SNR 5 dB."
+    },
+    {
+      "capability": "speech_recognition",
+      "metric": "wer",
+      "value": 12.2,
+      "unit": "%",
+      "dataset": "FLEURS (dev)",
+      "samples": 100,
+      "model": "Whisper base",
+      "date": "2026-12-27",
+      "conditions": "Read sentences, clear recording."
+    },
+    {
+      "capability": "speech_recognition",
+      "metric": "wer",
+      "value": 7.4,
+      "unit": "%",
+      "dataset": "FLEURS (dev)",
+      "samples": 100,
+      "model": "Whisper small",
+      "date": "2026-12-27",
+      "conditions": "Read sentences, clear recording."
+    }
+  ]
+}
